@@ -210,7 +210,8 @@ object copy {
     }
 
     copyOne(from)
-    if (stat(from, followLinks = followLinks).isDir) for (p <- walk(from)) copyOne(p)
+    if (stat(from, followLinks = followLinks).isDir)
+      for (p <- walk(from, followLinks = followLinks)) copyOne(p)
   }
 
   /** This overload is only to keep binary compatibility with older os-lib versions. */
