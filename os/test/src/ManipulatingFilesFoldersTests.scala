@@ -106,6 +106,19 @@ object ManipulatingFilesFoldersTests extends TestSuite {
           os.list(wd / "folder2") ==> Seq(wd / "folder2/one.txt")
         }
       }
+      test("symlinksFollowLinksNested") {
+        val src = os.temp.dir(deleteOnExit = true)
+        os.makeDir.all(src / "real/nested")
+        os.write(src / "real/nested/file.txt", "hello")
+        os.makeDir(src / "tree")
+        os.symlink(src / "tree/link", src / "real")
+
+        val dest = os.temp.dir(deleteOnExit = true)
+        os.copy(src / "tree", dest / "tree")
+
+        assert(os.read(dest / "tree/link/nested/file.txt") == "hello")
+        assert(!os.isLink(dest / "tree/link"))
+      }
       test("symlinks") {
         val src = os.temp.dir(deleteOnExit = true)
 
